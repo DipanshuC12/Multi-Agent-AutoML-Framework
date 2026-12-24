@@ -260,3 +260,14 @@ tfplan
 
 # Backups made by scripts/nuke_gcp.sh
 /backups/
+
+# Cloud deployment files (local only)
+/deployment/
+/.github/workflows/deploy.yml
+/.gcloudignore
+/agents-cli-manifest.yaml
+/deployment_metadata.json
+/docs/gcp-deployment.md
+/scripts/nuke_gcp.sh
+/scripts/restart_gcp.sh
+/scripts/set_github_vars.sh
