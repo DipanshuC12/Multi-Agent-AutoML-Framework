@@ -1,11 +1,5 @@
 name: multi-agent-automl
 
-# Multi-Agent AutoML Framework
-# Backend: FastAPI, Google ADK and ML pipeline
-# Frontend: Next.js dashboard
-# Dashboard: http://localhost:3000
-# Backend: http://localhost:8000
-
 services:
   backend:
     build:
@@ -15,18 +9,10 @@ services:
     image: multi-agent-automl-backend
 
     env_file:
-      - path: .env
-        required: false
-
-    environment:
-      ML_MODEL: ${ML_MODEL:-}
-      OLLAMA_API_BASE: ${OLLAMA_API_BASE:-http://host.docker.internal:11434}
-
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
+      - .env
 
     ports:
-      - "${BACKEND_PORT:-8000}:8080"
+      - "8000:8080"
 
     volumes:
       - ./data:/code/data:ro
@@ -35,9 +21,6 @@ services:
       - ./registry:/code/registry
       - ./feature_store:/code/feature_store
       - ./.adk:/code/.adk
-
-      # Enable only when using local Google Cloud credentials
-      # - ${HOME}/.config/gcloud:/root/.config/gcloud:ro
 
     healthcheck:
       test:
@@ -58,11 +41,11 @@ services:
 
     image: multi-agent-automl-frontend
 
+    ports:
+      - "3000:3000"
+
     environment:
       BACKEND_URL: http://backend:8080
-
-    ports:
-      - "${FRONTEND_PORT:-3000}:3000"
 
     depends_on:
       backend:
